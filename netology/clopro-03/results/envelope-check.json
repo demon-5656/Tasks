@@ -1,0 +1,23 @@
+{
+  "algorithm": "AES-256-GCM envelope encryption",
+  "key_bits": 256,
+  "source_bytes": 25464,
+  "ciphertext_bytes": 25480,
+  "source_sha256": "722fb53f369fcb2b98f958b7127be6e9eee0e86235928d3ab3ace641442ed471",
+  "restored_sha256": "722fb53f369fcb2b98f958b7127be6e9eee0e86235928d3ab3ace641442ed471",
+  "checks": {
+    "legacy_unchanged_after_default_enabled": true,
+    "new_upload_encrypted": true,
+    "existing_object_reencrypted": true,
+    "roundtrip_matches_source": true,
+    "tampered_ciphertext_rejected": true,
+    "wrong_key_rejected": true,
+    "wrong_context_rejected": true,
+    "rotation_uses_new_version": true,
+    "old_version_still_decrypts": true,
+    "missing_old_version_blocks_decrypt": true,
+    "new_version_remains_readable": true
+  },
+  "passed": true,
+  "temporary_objects_removed": true
+}

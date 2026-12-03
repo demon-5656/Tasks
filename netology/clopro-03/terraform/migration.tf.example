@@ -1,0 +1,8 @@
+# Only for manual adoption when bucket state has NOT already been transferred.
+# Copy to migration.tf in an authorized migration window; do not activate in mock tests.
+# The object must already have been transferred from its existing state.
+import {
+  to = yandex_storage_bucket.pictures
+  id = var.bucket_name
+}
+# yandex_storage_object has no importer in provider 0.250.0.

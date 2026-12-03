@@ -1,0 +1,7 @@
+# Только образец; здесь нет действующих идентификаторов и ключей.
+folder_id                  = "REPLACE_WITH_EXISTING_FOLDER_ID"
+bucket_name                = "REPLACE_WITH_EXISTING_15_2_BUCKET_NAME"
+storage_service_account_id = "REPLACE_WITH_EXISTING_STORAGE_SA_ID"
+# Секреты передаются через TF_VAR_storage_access_key / TF_VAR_storage_secret_key.
+# Не менять на true до ручной передачи state по MIGRATION.md.
+state_handoff_confirmed = false
