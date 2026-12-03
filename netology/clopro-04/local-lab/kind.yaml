@@ -1,0 +1,24 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+networking:
+  apiServerAddress: 127.0.0.1
+  apiServerPort: 18844
+nodes:
+  - role: control-plane
+    labels:
+      topology.kubernetes.io/zone: lab-a
+  - role: control-plane
+    labels:
+      topology.kubernetes.io/zone: lab-b
+  - role: control-plane
+    labels:
+      topology.kubernetes.io/zone: lab-d
+  - role: worker
+    labels:
+      topology.kubernetes.io/zone: lab-a
+  - role: worker
+    labels:
+      topology.kubernetes.io/zone: lab-b
+  - role: worker
+    labels:
+      topology.kubernetes.io/zone: lab-d

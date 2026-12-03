@@ -1,0 +1,17 @@
+# Commit .terraform.lock.hcl, never credentials/state/runtime.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+!terraform.tfvars.example
+crash.log
+crash.*.log
+*.pem
+*.key
+*service-account*.json
+.env
+kubeconfig*
+override.tf
+*_override.tf

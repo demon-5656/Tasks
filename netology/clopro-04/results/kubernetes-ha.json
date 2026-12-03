@@ -1,0 +1,6 @@
+{
+  "stopped_control_plane": "netology-clopro15-4-control-plane",
+  "api_ready": true,
+  "api_write_read_succeeded": true,
+  "node_restarted": true
+}

@@ -1,0 +1,93 @@
+services:
+  mysql-1:
+    image: mysql:8.4@sha256:dda33f32f0a2dce4cdbf3ffc3ea4db2a99d8f3fa4f22ad41986995f5b9fa46e5
+    hostname: mysql-1
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Generated password required}
+    command:
+      - --server-id=1
+      - --log-bin=mysql-bin
+      - --gtid-mode=ON
+      - --enforce-gtid-consistency=ON
+      - --log-replica-updates=ON
+      - --plugin-load-add=group_replication.so
+      - --loose-group-replication-group-name=13e09c36-ff91-4bb5-b831-5e840e2d8730
+      - --loose-group-replication-local-address=mysql-1:33061
+      - --loose-group-replication-group-seeds=mysql-1:33061,mysql-2:33061,mysql-3:33061
+      - --loose-group-replication-start-on-boot=OFF
+      - --loose-group-replication-single-primary-mode=ON
+    volumes:
+      - mysql1:/var/lib/mysql
+      - ${RUNTIME_DIR:?Private directory required}/root.cnf:/run/secrets/root.cnf:ro
+    networks: [private]
+    mem_limit: 768m
+    healthcheck:
+      test: [CMD, mysql, --defaults-extra-file=/run/secrets/root.cnf, --protocol=TCP, --host=127.0.0.1, "--execute=SELECT 1"]
+      interval: 2s
+      timeout: 2s
+      retries: 60
+
+  mysql-2:
+    image: mysql:8.4@sha256:dda33f32f0a2dce4cdbf3ffc3ea4db2a99d8f3fa4f22ad41986995f5b9fa46e5
+    hostname: mysql-2
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Generated password required}
+    command:
+      - --server-id=2
+      - --log-bin=mysql-bin
+      - --gtid-mode=ON
+      - --enforce-gtid-consistency=ON
+      - --log-replica-updates=ON
+      - --plugin-load-add=group_replication.so
+      - --loose-group-replication-group-name=13e09c36-ff91-4bb5-b831-5e840e2d8730
+      - --loose-group-replication-local-address=mysql-2:33061
+      - --loose-group-replication-group-seeds=mysql-1:33061,mysql-2:33061,mysql-3:33061
+      - --loose-group-replication-start-on-boot=OFF
+      - --loose-group-replication-single-primary-mode=ON
+    volumes:
+      - mysql2:/var/lib/mysql
+      - ${RUNTIME_DIR:?Private directory required}/root.cnf:/run/secrets/root.cnf:ro
+    networks: [private]
+    mem_limit: 768m
+    healthcheck:
+      test: [CMD, mysql, --defaults-extra-file=/run/secrets/root.cnf, --protocol=TCP, --host=127.0.0.1, "--execute=SELECT 1"]
+      interval: 2s
+      timeout: 2s
+      retries: 60
+
+  mysql-3:
+    image: mysql:8.4@sha256:dda33f32f0a2dce4cdbf3ffc3ea4db2a99d8f3fa4f22ad41986995f5b9fa46e5
+    hostname: mysql-3
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Generated password required}
+    command:
+      - --server-id=3
+      - --log-bin=mysql-bin
+      - --gtid-mode=ON
+      - --enforce-gtid-consistency=ON
+      - --log-replica-updates=ON
+      - --plugin-load-add=group_replication.so
+      - --loose-group-replication-group-name=13e09c36-ff91-4bb5-b831-5e840e2d8730
+      - --loose-group-replication-local-address=mysql-3:33061
+      - --loose-group-replication-group-seeds=mysql-1:33061,mysql-2:33061,mysql-3:33061
+      - --loose-group-replication-start-on-boot=OFF
+      - --loose-group-replication-single-primary-mode=ON
+    volumes:
+      - mysql3:/var/lib/mysql
+      - ${RUNTIME_DIR:?Private directory required}/root.cnf:/run/secrets/root.cnf:ro
+    networks: [private]
+    mem_limit: 768m
+    healthcheck:
+      test: [CMD, mysql, --defaults-extra-file=/run/secrets/root.cnf, --protocol=TCP, --host=127.0.0.1, "--execute=SELECT 1"]
+      interval: 2s
+      timeout: 2s
+      retries: 60
+
+networks:
+  private:
+    internal: true
+
+volumes:
+  mysql1:
+  mysql2:
+  mysql3:

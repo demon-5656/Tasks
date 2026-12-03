@@ -1,0 +1,21 @@
+# Copy IDs from the existing 15.1 / 15.3 outputs, not the strings below.
+cloud_id          = "REPLACE_CLOUD_ID"
+folder_id         = "REPLACE_FOLDER_ID"
+network_id        = "REPLACE_EXISTING_15_1_VPC_ID"
+public_subnet_id  = "REPLACE_EXISTING_15_1_PUBLIC_SUBNET_ID"
+private_subnet_id = "REPLACE_EXISTING_15_1_PRIVATE_SUBNET_ID"
+kms_key_id        = "REPLACE_EXISTING_15_3_KMS_KEY_ID"
+# Optional existing NAT route table; no existing subnet is modified here.
+# private_route_table_id = "REPLACE_EXISTING_NAT_ROUTE_TABLE_ID"
+# Example assumes existing public/private subnets are in ru-central1-a.
+additional_subnets = {
+  ru-central1-b = { public_cidr = "10.20.2.0/24", private_cidr = "10.20.12.0/24" }
+  ru-central1-d = { public_cidr = "10.20.3.0/24", private_cidr = "10.20.13.0/24" }
+}
+admin_cidrs    = ["203.0.113.10/32"] # Replace documentation address with your IP.
+ssh_public_key = "ssh-ed25519 REPLACE_WITH_YOUR_PUBLIC_KEY"
+mysql_user     = "netology"
+# No password example to accidentally deploy; export TF_VAR_mysql_password securely.
+# Legacy assignment profile. Check live availability before any approved deployment.
+mysql_resource_preset_id = "b1.medium"
+# Explicit compatibility override ONLY if approved: b2.medium = Cascade Lake, not Broadwell.

@@ -1,0 +1,60 @@
+{
+  "mysql_members": [
+    {
+      "host": "mysql-1",
+      "state": "ONLINE",
+      "role": "SECONDARY"
+    },
+    {
+      "host": "mysql-2",
+      "state": "ONLINE",
+      "role": "SECONDARY"
+    },
+    {
+      "host": "mysql-3",
+      "state": "ONLINE",
+      "role": "PRIMARY"
+    }
+  ],
+  "primary": "mysql-3",
+  "pod_sql_rows": "1\tbefore-failover\n2\tfrom-kubernetes\n3\tafter-failover\n",
+  "replica_rows": {
+    "mysql-1": "1\tbefore-failover\n2\tfrom-kubernetes\n3\tafter-failover\n",
+    "mysql-2": "1\tbefore-failover\n2\tfrom-kubernetes\n3\tafter-failover\n",
+    "mysql-3": "1\tbefore-failover\n2\tfrom-kubernetes\n3\tafter-failover\n"
+  },
+  "mysql_private_network": true,
+  "kubernetes_nodes": [
+    {
+      "name": "netology-clopro15-4-control-plane",
+      "zone": "lab-a",
+      "version": "v1.35.8"
+    },
+    {
+      "name": "netology-clopro15-4-control-plane2",
+      "zone": "lab-b",
+      "version": "v1.35.8"
+    },
+    {
+      "name": "netology-clopro15-4-control-plane3",
+      "zone": "lab-d",
+      "version": "v1.35.8"
+    },
+    {
+      "name": "netology-clopro15-4-worker",
+      "zone": "lab-a",
+      "version": "v1.35.8"
+    },
+    {
+      "name": "netology-clopro15-4-worker2",
+      "zone": "lab-b",
+      "version": "v1.35.8"
+    },
+    {
+      "name": "netology-clopro15-4-worker3",
+      "zone": "lab-d",
+      "version": "v1.35.8"
+    }
+  ],
+  "passed": true
+}
